@@ -2,26 +2,43 @@
 improv_serial:
 
 wifi:
-  ssid: !secret wifi_sta_ssid
-  password: !secret wifi_sta_password
+  id: wifi_comp
+  ssid: ${wifi_ssid}
+  password: ${wifi_password}
   reboot_timeout: 0s
-  
+
+  # Set minimum WiFi security - reject connections to networks with weaker security
+  # Default is WPA2 on ESP32, WPA on ESP8266 (will change to WPA2 in 2026.6.0)
+  min_auth_mode: WPA2  # Or WPA3 for ESP32 if all your networks support it
+
   ap:
-    ssid: !secret wifi_ap_ssid
-    password: !secret wifi_ap_password
+    ssid: ${wifi_ap_ssid}
+    password: ${wifi_ap_password}
     ap_timeout: 10s
 
     manual_ip:
       static_ip: 192.168.10.1
       gateway: 192.168.10.1
       subnet: 255.255.255.0
-  
+# Time configuration for clock
+time:
+  - platform: sntp
+    id: sntp_time
+    timezone: Europe/Berlin
+    servers:
+      - 88.198.7.62
+      - 176.9.8.206
+      - 195.201.173.232
+
 dashboard_import:
-  package_import_url: github://esphome/firmware/esphome-web/esp32s2.yaml@main
+  package_import_url: "github://esphome/firmware/esphome-web/esp32s2.yaml@main"
   import_full_config: true
 
 web_server:
+  port: 80
+  auth:
+    username: ${web_user}
+    password: ${web_password}
 
 debug:
   update_interval: 5s
-

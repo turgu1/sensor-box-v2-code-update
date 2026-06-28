@@ -12,24 +12,38 @@ substitutions:
   name: sensorbox-2
   friendly_name: "Sensorbox V2 standalone"
 
+  api_encryption_key: !secret api_encryption_key
+  ota_password: !secret ota_password
+
+  web_user: !secret web_user
+  web_password: !secret web_password
+  
+  # WiFi AP mode (HotSpot)
+  wifi_ap_ssid: !secret wifi_ap_ssid
+  wifi_ap_password: !secret wifi_ap_password
+
+  # WiFi Station mode (Router)
+  wifi_ssid: !secret wifi_ssid
+  wifi_password: !secret wifi_password
+
 packages:
   commons: !include packages/commons.yaml
   globals: !include packages/globals.yaml
   wifi: !include packages/wifi.yaml
   sensors: !include packages/sensors.yaml
-  display: !include packages/display.yaml
   interfaces: !include packages/interfaces.yaml
+  display: !include packages/display_package.yaml
 
 
 
 wifi:
   # Uncomment the following if you want the WiFi to be disabled on boot
-  # enable_on_boot: false
+  enable_on_boot: false
   ap:
     ap_timeout: 0s
 
 esphome:
-  on_boot: 
+  on_boot:
     then:
       - delay: 30s
       - wifi.disable:

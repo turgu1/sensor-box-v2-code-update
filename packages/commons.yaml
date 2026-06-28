@@ -14,15 +14,17 @@ esp32:
   framework:
     type: arduino
 
-# Enable logging
 logger:
   level: WARN
-  
-# Enable Home Assistant API and failsafe mechanisms
+
+# UPDATED API CONFIGURATION:
 api:
+  encryption:
+    key: ${api_encryption_key}
   reboot_timeout: 0s
-  
+
 # Allow Over-The-Air updates
 ota:
-- platform: esphome
-
+  - platform: esphome
+    id: my_ota
+    password: ${ota_password}
